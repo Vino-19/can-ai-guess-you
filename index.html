@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can AI Guess You? 🤖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="space-art" aria-hidden="true">
+    <div class="space-nebula nebula-a"></div><div class="space-nebula nebula-b"></div>
+    <div class="planet planet-violet"><i></i><b></b></div>
+    <div class="saturn"><span class="saturn-ring ring-back"></span><span class="saturn-body"></span><span class="saturn-ring ring-front"></span></div>
+    <div class="moon moon-one"></div><div class="moon moon-two"></div>
+    <div class="constellation c-one"><i></i><i></i><i></i><i></i></div>
+    <div class="constellation c-two"><i></i><i></i><i></i><i></i></div>
+    <span class="space-star s01">✦</span><span class="space-star s02">✧</span><span class="space-star s03">✦</span><span class="space-star s04">·</span>
+    <span class="space-star s05">✧</span><span class="space-star s06">✦</span><span class="space-star s07">·</span><span class="space-star s08">✧</span>
+    <span class="space-star s09">✦</span><span class="space-star s10">·</span><span class="space-star s11">✧</span><span class="space-star s12">✦</span>
+  </div>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+  <div class="decor-star star-1">✦</div>
+  <div class="decor-star star-2">✦</div>
+  <div class="decor-star star-3">✧</div>
+
+  <!-- Persistent companion: visible through the whole question + thinking flow -->
+  <aside id="robotCompanion" class="robot-companion" aria-live="polite">
+    <div class="robot-speech" id="robotBubble">Hi! I'm Buddy 🤖<br>I'll be with you throughout!</div>
+    <div class="buddy-scene">
+      <span class="buddy-spark s1">✦</span>
+      <span class="buddy-spark s2">✧</span>
+      <div class="buddy-robot">
+        <div class="buddy-antenna"><i></i></div>
+        <div class="buddy-head">
+          <span class="buddy-ear left"></span><span class="buddy-ear right"></span>
+          <div class="buddy-face">
+            <b class="eye left"></b><b class="eye right"></b><i class="smile"></i>
+          </div>
+        </div>
+        <div class="buddy-neck"></div>
+        <div class="buddy-body">
+          <div class="buddy-screen">AI</div>
+          <span class="buddy-arm left"></span><span class="buddy-arm right"></span>
+        </div>
+      </div>
+      <div class="buddy-ground"></div>
+    </div>
+    <div class="buddy-name"><span></span> Buddy Bot <span></span></div>
+    <p class="buddy-note">No right or wrong answers.<br>Just be yourself! ✨</p>
+  </aside>
+
+  <header class="site-header">
+    <div class="brand"><span class="brand-icon">✣</span><strong>Can AI Guess You?</strong><span class="brand-spark">✦</span></div>
+    <div class="header-chip" id="headerSet">AI PERSONALITY LAB</div>
+    <div class="header-actions">
+      <button class="header-btn" type="button" onclick="showHowItWorks()">ⓘ <span>How it works</span></button>
+      <button class="header-btn" type="button" onclick="goHome()">↪ <span>Exit</span></button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section id="welcome" class="screen active welcome-screen">
+      <div class="welcome-orbit">
+        <div class="welcome-robot robot-art">
+          <div class="antenna"><i></i></div>
+          <div class="robot-head"><span></span><span></span><i></i></div>
+          <div class="robot-body"><b></b><b></b></div>
+        </div>
+        <span class="orbit-star">★</span><span class="orbit-spark">✦</span>
+      </div>
+      <p class="eyebrow">A tiny experiment in human behaviour</p>
+      <h1>Can AI Guess You?</h1>
+      <p class="lead">Make a few honest choices. Buddy Bot will watch the clues while an ML model looks for patterns — the good, the messy, and the wonderfully chaotic. 😌</p>
+
+      <div class="feature-row">
+        <div class="feature-chip"><span>🧠</span><b>ML Powered</b><small>Finds answer patterns</small></div>
+        <div class="feature-chip"><span>💬</span><b>Buddy Guided</b><small>Reacts to your choices</small></div>
+        <div class="feature-chip"><span>🧩</span><b>8 Clues</b><small>5 choices each</small></div>
+      </div>
+
+      <div class="mini-chat">
+        <div class="bot-avatar mini-bot"><span class="bot-eye"></span><span class="bot-eye"></span><span class="bot-smile"></span></div>
+        <div><strong>Buddy Bot says</strong><p>“There are no perfect answers here. Pick what sounds most like you. I may judge you a little. Professionally.” 🤝</p></div>
+      </div>
+
+      <button class="primary" onclick="startGame()">Start the experiment <span>→</span></button>
+      <p class="microcopy">4 question sets • 8 questions each • 5 choices • interactive AI reactions • client-side ML</p>
+    </section>
+
+    <section id="quiz" class="screen quiz-screen">
+      <div class="quiz-main">
+        <div class="quiz-top">
+          <div>
+            <p class="eyebrow" id="setLabel"></p>
+            <h2 id="title"></h2>
+          </div>
+          <div class="progress-pill" id="progress"></div>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+<div class="question-card">
+          <div class="question-meta"><span id="questionNumber"></span><span>Choose one option</span></div>
+          <h2 id="question"></h2>
+          <div id="options"></div>
+          <p class="pick-tip">💡 Pick the one that is <strong>MOST</strong> like your real behaviour.</p>
+        </div>
+        <p id="reaction" class="reaction"></p>
+      </div>
+
+      <aside class="quiz-side">
+        <div class="side-card progress-card">
+          <h3>✨ Your Progress</h3>
+          <div class="big-progress" id="sideProgress">1 / 8</div>
+          <p>Questions Answered</p>
+          <div class="side-track"><div id="sideProgressBar"></div></div>
+        </div>
+        <div class="side-card">
+          <h3>👥 About this Set</h3>
+          <h4 id="sideSetName">Your clues</h4>
+          <p id="sideSetDesc">Let's see what your choices reveal.</p>
+          <div class="side-icon">✦</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="transition" class="screen transition-screen">
+      <div class="transition-inner">
+        <div class="thinking-face" id="transitionFace">🤖</div>
+        <p class="eyebrow">BUDDY BOT IS THINKING</p>
+        <h2 id="transitionTitle">Interesting choice...</h2>
+        <div class="choice-remark" id="choiceRemark"></div>
+        <p id="transitionText">I'm adding that clue to your pattern.</p>
+        <div class="loader"><div id="transitionFill"></div></div>
+        <p class="wait-note">Take a moment to read Buddy's remark — the next clue is coming soon. 👀</p>
+      </div>
+    </section>
+
+    <section id="thinking" class="screen transition-screen">
+      <div class="transition-inner">
+        <div class="thinking-face">🧠</div>
+        <p class="eyebrow">FINAL MODEL RUN</p>
+        <h2 id="thinkingTitle">Teaching my tiny brain what you mean...</h2>
+        <p id="thinkingText">Crunching your eight answers and comparing their pattern.</p>
+        <div class="loader"><div id="loaderFill"></div></div>
+        <div class="loading-remark" id="loadingRemark"></div>
+      </div>
+    </section>
+
+    <section id="result" class="screen result-screen">
+      <div class="result-hero">
+        <div class="result-icon" id="resultIcon">✨</div>
+        <p class="eyebrow">🎯 PREDICTED PROFILE</p>
+        <h1 id="resultTitle"></h1>
+        <p class="confidence" id="confidence"></p>
+        <p class="pattern-note">This shows how closely your answer pattern matches this profile — not psychological accuracy.</p>
+        <p class="result-desc" id="desc"></p>
+      </div>
+
+      <div class="signals-card">
+        <span class="card-label">🔎 Your Strongest Signals</span>
+        <div id="strongestSignals" class="signals-list"></div>
+      </div>
+
+      <div class="result-grid">
+        <div class="insight-card"><span>🤖 Buddy Bot's Take</span><p id="aiSummary"></p></div>
+        <div class="remark-card"><span class="card-label">🧠 Why did AI guess this?</span><p id="whyGuessed"></p></div>
+      </div>
+
+      <div class="clue-card">
+        <span class="card-label">✨ Interesting Clue</span>
+        <p id="interestingClue"></p>
+      </div>
+
+      <div class="takeaway-card">
+        <span class="card-label">💡 Your Takeaway</span>
+        <strong id="remarkTitle"></strong>
+        <p id="advice"></p>
+      </div>
+
+      <p class="disclaimer">This is an educational ML demo, not a psychological assessment. Your answers stay in this browser.</p>
+      <div class="actions"><button class="primary" onclick="goHome()">Exit to Home 🏠</button></div>
+      <p class="cycle-note">Set complete. The next person who starts the experiment gets the next set. 🔄</p>
+    </section>
+  </main>
+
+  <div id="howModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeHowItWorks()">×</button>
+      <div class="modal-icon">🤖</div>
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2>Buddy watches the clues.</h2>
+      <p>You answer 8 everyday questions. Each choice becomes a small clue. At the end, a simple ML model compares your pattern with example behaviour groups and makes a guess.</p>
+      <p><strong>Nothing is a test.</strong> Honest answers make the experiment more interesting.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function showHowItWorks(){
+      const m=document.getElementById('howModal');
+      if(m){m.classList.add('open');m.setAttribute('aria-hidden','false');}
+    }
+    function closeHowItWorks(){
+      const m=document.getElementById('howModal');
+      if(m){m.classList.remove('open');m.setAttribute('aria-hidden','true');}
+    }
+  </script>
+
+</body>
+</html>
